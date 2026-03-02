@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OKURMEN JUNIOR | Академия Будущего</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #ffffff;
+            --accent: #0071e3;
+            --card-bg: #f5f5f7;
+            --border: #e5e5e7;
+            --text: #1d1d1f;
+            --gray: #86868b;
+            --star: #ffcc00;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.5; }
+
+        /* --- Header --- */
+        header {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 0 5%; height: 70px; background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+        .logo { font-size: 22px; font-weight: 800; cursor: pointer; }
+        .logo span { color: var(--accent); }
+        nav { display: flex; gap: 15px; }
+        nav a { text-decoration: none; color: var(--gray); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.3s; padding: 8px 12px; border-radius: 10px; }
+        nav a:hover, nav a.active { color: var(--accent); background: #f0f7ff; }
+
+        /* --- Page Structure --- */
+        .page { display: none; padding: 100px 5% 50px; animation: slideUp 0.4s ease; }
+        .page.active { display: block; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* --- Hero --- */
+        .hero { text-align: center; padding: 60px 0; }
+        .badge { display: inline-block; padding: 6px 15px; background: #e8f3ff; color: var(--accent); border-radius: 50px; font-size: 12px; font-weight: 800; margin-bottom: 20px; }
+        h1 { font-size: clamp(32px, 8vw, 60px); letter-spacing: -2px; line-height: 1.1; margin-bottom: 20px; }
+        .btn-main { padding: 16px 32px; background: var(--accent); color: white; border: none; border-radius: 50px; font-weight: 700; cursor: pointer; transition: 0.3s; }
+        .btn-main:hover { transform: scale(1.02); box-shadow: 0 10px 20px rgba(0,113,227,0.2); }
+
+        /* --- Grid System --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .card { background: var(--card-bg); padding: 30px; border-radius: 25px; border: 1px solid var(--border); transition: 0.3s; }
+        .card:hover { border-color: var(--accent); }
+
+        /* --- Team Cards --- */
+        .team-card { position: relative; height: 350px; border-radius: 25px; overflow: hidden; background: #eee; }
+        .team-card img { width: 100%; height: 100%; object-fit: cover; }
+        .team-overlay { position: absolute; bottom: 0; width: 100%; padding: 20px; background: linear-gradient(transparent, rgba(0,0,0,0.8)); color: white; }
+
+        /* --- Reviews System --- */
+        .review-form { max-width: 600px; margin: 0 auto 50px; background: var(--card-bg); padding: 30px; border-radius: 25px; }
+        .star-rating { display: flex; gap: 5px; margin: 10px 0 20px; cursor: pointer; font-size: 24px; color: #ccc; }
+        .star-rating .star.active { color: var(--star); }
+        textarea { width: 100%; padding: 15px; border-radius: 15px; border: 1px solid var(--border); margin-bottom: 15px; resize: none; font-size: 15px; }
+        
+        .reviews-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .review-item { background: white; padding: 25px; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 5px 15px rgba(0,0,0,0.02); }
+        .review-stars { color: var(--star); margin-bottom: 10px; }
+        .review-name { font-weight: 700; font-size: 16px; margin-bottom: 5px; }
+        .review-text { color: var(--gray); font-size: 14px; }
+
+        /* --- FAQ --- */
+        .faq-item { background: var(--card-bg); border-radius: 15px; margin-bottom: 10px; padding: 20px; cursor: pointer; }
+        .faq-q { font-weight: 700; display: flex; justify-content: space-between; }
+        .faq-a { max-height: 0; overflow: hidden; transition: 0.3s; color: var(--gray); margin-top: 0; }
+        .faq-item.open .faq-a { max-height: 100px; margin-top: 15px; }
+
+        /* --- Modal --- */
+        .modal { display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(10px); align-items: center; justify-content: center; }
+        .modal-box { background: white; padding: 40px; border-radius: 30px; width: 90%; max-width: 400px; }
+        input, select { width: 100%; padding: 14px; margin-bottom: 12px; border-radius: 12px; border: 1px solid var(--border); background: #f5f5f7; }
+
+        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); font-size: 12px; color: var(--gray); margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo" onclick="showPage('home')">OKURMEN<span>.JR</span></div>
+        <nav>
+            <a onclick="showPage('home')" id="n-home">Главная</a>
+            <a onclick="showPage('courses')" id="n-courses">Курсы</a>
+            <a onclick="showPage('team')" id="n-team">Команда</a>
+            <a onclick="showPage('reviews')" id="n-reviews">Отзывы</a>
+            <a onclick="showPage('faq')" id="n-faq">FAQ</a>
+            <a onclick="showPage('contact')" id="n-contact">Контакты</a>
+        </nav>
+    </header>
+
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="badge">БИШКЕК • ТАБЫШАЛИЕВА 29</div>
+            <h1>Раскрой потенциал <br><span style="color: var(--accent);">своего ребенка</span></h1>
+            <p style="margin: 20px auto 40px; max-width: 600px; color: var(--gray);">Мы не просто учим коду. Мы воспитываем лидеров по методике АЭМ (Жеке өнүгүү).</p>
+            <button class="btn-main" onclick="showPage('courses')">Начать обучение</button>
+        </section>
+
+        <div class="grid">
+            <div class="card">
+                <h3>🚀 Быстрый старт</h3>
+                <p>Первые результаты уже через 4 занятия. Ребенок создаст свой первый сайт.</p>
+            </div>
+            <div class="card">
+                <h3>🤝 Лидерство</h3>
+                <p>Методика АЭМ развивает уверенность, дисциплину и умение говорить на публике.</p>
+            </div>
+            <div class="card">
+                <h3>🌍 Будущее</h3>
+                <p>Английский в подарок помогает работать в международных компаниях.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="courses" class="page">
+        <h2 style="text-align: center; font-size: 32px;">Наши программы</h2>
+        <div class="grid">
+            <div class="card">
+                <span style="font-size: 40px;">🎨</span>
+                <h3 style="margin: 15px 0;">Frontend разработка</h3>
+                <p>Создание интерфейсов, работа с HTML, CSS, JS и React. Для тех, кто любит дизайн и код.</p>
+                <button class="btn-main" style="margin-top: 20px; width: 100%;" onclick="openModal('Frontend')">Записаться</button>
+            </div>
+            <div class="card" style="background: #1d1d1f; color: white; border: none;">
+                <span style="font-size: 40px;">⚙️</span>
+                <h3 style="margin: 15px 0;">Backend разработка</h3>
+                <p>Логика сайтов, работа с серверами, базами данных и Python. Для будущих инженеров.</p>
+                <button class="btn-main" style="margin-top: 20px; width: 100%; background: #fff; color: #000;" onclick="openModal('Backend')">Записаться</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="team" class="page">
+        <h2 style="text-align: center; margin-bottom: 30px;">Профессиональные наставники</h2>
+        <div class="grid">
+            <div class="team-card"><img src="https://i.postimg.cc/mD7XF6rN/sanzhar.jpg"><div class="team-overlay"><h4>Санжар Кайраткелдиев</h4><p>Senior Mentor</p></div></div>
+            <div class="team-card"><img src="https://i.postimg.cc/mD7XF6rN/baitur.jpg"><div class="team-overlay"><h4>Ибрахимов Байтур</h4><p>Frontend Expert</p></div></div>
+            <div class="team-card"><img src="https://i.postimg.cc/85zK6vXN/jakyp.jpg"><div class="team-overlay"><h4>Жакып Жумагулов</h4><p>Frontend Lead</p></div></div>
+            <div class="team-card"><img src="https://i.postimg.cc/KjL9tH1L/alisher.jpg"><div class="team-overlay"><h4>Алишер Талипжанов</h4><p>React Mentor</p></div></div>
+            <div class="team-card"><img src="https://i.postimg.cc/9F7V1rYF/fatima.jpg"><div class="team-overlay"><h4>Фатима Турсунали кызы</h4><p>Frontend / English</p></div></div>
+            <div class="team-card"><img src="https://i.postimg.cc/bw8QfXNn/khadija.jpg"><div class="team-overlay"><h4>Хадижа Асангазиева</h4><p>Backend Expert</p></div></div>
+        </div>
+    </div>
+
+    <div id="reviews" class="page">
+        <h2 style="text-align: center; margin-bottom: 30px;">Отзывы наших учеников и родителей</h2>
+        
+        <div class="review-form">
+            <h4>Оставить отзыв</h4>
+            <div class="star-rating" id="starRating">
+                <span class="star" data-value="1">★</span>
+                <span class="star" data-value="2">★</span>
+                <span class="star" data-value="3">★</span>
+                <span class="star" data-value="4">★</span>
+                <span class="star" data-value="5">★</span>
+            </div>
+            <input type="text" id="revName" placeholder="Ваше имя">
+            <textarea id="revText" rows="3" placeholder="Ваш отзыв..."></textarea>
+            <button class="btn-main" style="width: 100%;" onclick="addReview()">Опубликовать</button>
+        </div>
+
+        <div class="reviews-list" id="reviewsList">
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-name">Мама Айдара</p>
+                <p class="review-text">Сын стал намного дисциплинированнее благодаря АЭМ. Программирование теперь его любимое хобби!</p>
+            </div>
+            <div class="review-item">
+                <div class="review-stars">★★★★★</div>
+                <p class="review-name">Бексултан (14 лет)</p>
+                <p class="review-text">Крутые менторы! Объясняют всё понятно. Уже написал свой первый лендинг на курсе Frontend.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="faq" class="page">
+        <h2 style="text-align: center; margin-bottom: 30px;">Вопросы и ответы</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Нужен ли опыт для начала? <span>+</span></div>
+                <div class="faq-a">Нет, мы обучаем с полного нуля. Главное — желание учиться!</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Сколько длится обучение? <span>+</span></div>
+                <div class="faq-a">Базовый курс длится 6 месяцев. Занятия проходят 3 раза в неделю.</div>
+            </div>
+            <div class="faq-item" onclick="this.classList.toggle('open')">
+                <div class="faq-q">Что такое АЭМ? <span>+</span></div>
+                <div class="faq-a">Это занятия по личностному развитию: ораторское искусство, тайм-менеджмент и лидерство.</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact" class="page">
+        <h2 style="text-align: center; margin-bottom: 30px;">Контакты</h2>
+        <div class="grid">
+            <div class="card">
+                <h4>📍 Наш адрес</h4>
+                <p>Кыргызстан, г. Бишкек, ул. Табышалиева, 29</p>
+                <h4 style="margin-top: 20px;">📞 Телефон</h4>
+                <p>+996 500 707 498</p>
+                <h4 style="margin-top: 20px;">👤 Создатель</h4>
+                <p>Турдыматов Абдуллах (2026)</p>
+            </div>
+            <div style="border-radius: 25px; overflow: hidden; height: 300px;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2923.957545939225!2d74.58287!3d42.87358!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDLCsDUyJzI0LjkiTiA3NMKwMzQnNTguMyJF!5e0!3m2!1sru!2skg!4v1710000000000!5m2!1sru!2skg" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal" class="modal">
+        <div class="modal-box">
+            <h3 id="modalTitle">Записаться на курс</h3>
+            <p style="color: var(--gray); font-size: 13px; margin-bottom: 20px;">Мы перезвоним вам в течение дня.</p>
+            <form id="regForm">
+                <input type="text" id="formName" placeholder="Имя ребенка" required>
+                <input type="tel" id="formPhone" placeholder="+996 (___) __ __ __" required>
+                <button type="submit" class="btn-main" style="width: 100%;">Отправить заявку</button>
+            </form>
+            <button onclick="closeModal()" style="background: none; border: none; color: var(--gray); margin-top: 15px; cursor: pointer; width: 100%;">Закрыть</button>
+        </div>
+    </div>
+
+    <footer>
+        <p><b>OKURMEN JUNIOR ACADEMY BISHKEK</b></p>
+        <p>© 2026 • Создано Абдуллахом Турдыматовым</p>
+    </footer>
+
+    <script>
+        // --- Navigation ---
+        function showPage(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.getElementById('n-' + id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // --- Stars System ---
+        let currentRating = 0;
+        const stars = document.querySelectorAll('.star');
+        stars.forEach(star => {
+            star.onclick = () => {
+                currentRating = star.dataset.value;
+                stars.forEach(s => {
+                    s.classList.remove('active');
+                    if(s.dataset.value <= currentRating) s.classList.add('active');
+                });
+            }
+        });
+
+        // --- Reviews ---
+        function addReview() {
+            const name = document.getElementById('revName').value;
+            const text = document.getElementById('revText').value;
+            if(!name || !text || currentRating === 0) return alert("Пожалуйста, заполните всё и поставьте звезды!");
+
+            const list = document.getElementById('reviewsList');
+            const item = document.createElement('div');
+            item.className = 'review-item';
+            let starsStr = '★'.repeat(currentRating) + '☆'.repeat(5 - currentRating);
+            
+            item.innerHTML = `
+                <div class="review-stars" style="color: var(--star)">${starsStr}</div>
+                <p class="review-name">${name}</p>
+                <p class="review-text">${text}</p>
+            `;
+            list.prepend(item);
+            
+            // Очистка
+            document.getElementById('revName').value = '';
+            document.getElementById('revText').value = '';
+            currentRating = 0;
+            stars.forEach(s => s.classList.remove('active'));
+        }
+
+        // --- Modal ---
+        let selectedCourse = "";
+        function openModal(course) {
+            selectedCourse = course;
+            document.getElementById('modalTitle').innerText = "Курс: " + course;
+            document.getElementById('modal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('modal').style.display = 'none'; }
+
+        // --- Form Submission to Telegram ---
+        document.getElementById('regForm').onsubmit = async (e) => {
+            e.preventDefault();
+            const TOKEN = "8599935019:AAESDHTHvWFQP4d5dYu0C2-aCtF3jc_E6cY";
+            const CHAT_ID = "8348175247";
+            const name = document.getElementById('formName').value;
+            const phone = document.getElementById('formPhone').value;
+            
+            const msg = `🔥 *НОВАЯ ЗАЯВКА*\n\n📚 Курс: ${selectedCourse}\n👤 Имя: ${name}\n📞 Тел: ${phone}`;
+
+            await fetch(`https://api.telegram.org/bot${TOKEN}/sendMessage`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({chat_id: CHAT_ID, text: msg, parse_mode: 'Markdown'})
+            });
+
+            alert("Абдуллах получил твою заявку!");
+            closeModal();
+            e.target.reset();
+        }
+
+        // --- Phone Mask ---
+        document.getElementById('formPhone').oninput = (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if(!v.startsWith('996')) v = '996' + v;
+            let r = '+996 ';
+            if(v.length > 3) r += '(' + v.substring(3, 6);
+            if(v.length > 6) r += ') ' + v.substring(6, 8);
+            if(v.length > 8) r += '-' + v.substring(8, 10);
+            if(v.length > 10) r += '-' + v.substring(10, 12);
+            e.target.value = r.substring(0, 19);
+        };
+    </script>
+</body>
+</html>
